@@ -109,7 +109,7 @@ automation:
         An agent was given the formal-conjectures statement and the ulam.ai note and asked for a proof that passes the gate, including a proof of the Erdős-Rado partition relation, which Mathlib does not provide.
   spend_usd: "subscription-based (Claude Max); not tracked per project"
   notes: >-
-    Human role: Jingze Liu chose to submit, audited the Challenge statement against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code. The informal argument is not ours; it is the ulam.ai note's.
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of each statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author did not separately audit the statements by hand. No human wrote Lean code. The informal argument is not ours; it is the ulam.ai note's.
 
 fidelity:
   divergences: >-
@@ -120,7 +120,7 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Jingze Liu (statement audit before submission)"
+    - "Jingze Liu (submitter; statements machine-checked against formal-conjectures, not separately audited by hand)"
   notes: >-
     Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
     mathematical argument was not reviewed by an independent human expert.
