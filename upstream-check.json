@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "checks": [
+    {
+      "file": "Erdos603Lean/Basic.lean",
+      "drop_imports": [],
+      "add_imports": [
+        "FormalConjectures.ErdosProblems.«603»"
+      ],
+      "append": [
+        "example : type_of% @Erdos603.erdos_603 := @Erdos603Proof.erdos_603'",
+        "#print axioms Erdos603Proof.erdos_603'"
+      ],
+      "axioms_of": [
+        "Erdos603Proof.erdos_603'"
+      ]
+    }
+  ]
+}

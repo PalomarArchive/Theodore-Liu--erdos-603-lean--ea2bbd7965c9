@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 603: no cardinal bound for colouring families with no 2-element intersections"
+  description: >-
+    Erdős Problem 603 (a problem of Komjáth) asks for the least cardinal C such that every
+    family of countably infinite sets, no two meeting in exactly two points, has a colouring
+    of its union with C colours and no monochromatic member. This formalization proves that
+    no such cardinal exists: for every cardinal C there is such a family every C-colouring of
+    which has a monochromatic member. The family is the set of all [X]^2, X a countably
+    infinite subset of a large well-order S; the monochromatic member comes from the
+    Erdős-Rado partition relation (2^ν)^+ -> (ω)^2_ν, which is proved here from scratch. The
+    statement is a verbatim copy of erdos_603 in formal-conjectures.
+  authors:
+    - "Jingze Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jingze Liu"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["03E02", "05D10"]
+
+sources:
+  - title: "A note on Erdős Problem #603"
+    id: "https://www.ulam.ai/research/erdos603.pdf"
+    type: "web post"
+    location: "ulam.ai, dated 21 April 2026 (no author named in the PDF)"
+    relationship: "formalizes"
+    contributors:
+      - name: "Przemek Chojecki"
+        role: >-
+          credited in formal-conjectures (erdos_603 docstring: GPT 5.4 Pro, prompted by
+          Chojecki) and thanked on erdosproblems.com/603
+    note: >-
+      Source of the argument formalized here (Theorem 1 and Lemma 2 of the note): the family
+      {[X]^2 : X countably infinite} and the Erdős-Rado theorem. The note's Proposition 6
+      (the countable-sequence reading) is not formalized.
+    author_endorsement: "not-contacted"
+  - title: "A partition calculus in set theory"
+    authors:
+      - "P. Erdős"
+      - "R. Rado"
+    id: "doi:10.1090/S0002-9904-1956-10036-0"
+    type: "article"
+    location: "Bulletin of the American Mathematical Society 62 (1956), 427-489"
+    relationship: "background"
+    note: >-
+      The Erdős-Rado theorem. Only the weak form (2^ν)^+ -> (ω)^2_ν for infinite ν is proved
+      here, by a closure-set argument with Zorn's lemma.
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #603"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/603"
+    type: "web post"
+    relationship: "background"
+    note: "Problem statement; listed as solved, citing the note above."
+    author_endorsement: "n/a"
+  - title: "formal-conjectures: FormalConjectures/ErdosProblems/603.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/ErdosProblems/603.lean"
+    type: "formalization"
+    relationship: "other"
+    note: "Source of the formal statement, copied verbatim into Challenge.lean (Apache-2.0)."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/blob/fc2c313e9355eb4aeb876129e1c1f827664c6bab/InfinitaryCombinatorics/Partitions/ErdosRado.lean"
+    relationship: "independent"
+    note: >-
+      A separate Lean proof of the cardinal Erdős-Rado theorem (2^κ)^+ -> (κ^+)^2_κ, which
+      implies the partition relation used here. Not used; no code is shared.
+
+status:
+  scope: >-
+    Proves exactly the formal-conjectures statement erdos_603 (for every C : Cardinal.{0} a
+    family of countably infinite sets on some V : Type, pairwise intersections not of size 2,
+    covering V, such that every colouring V -> C.out has a monochromatic member). The
+    countable-sequence reading of the problem is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents (Claude Opus 5.5) wrote all Lean code in this repository.
+        A deterministic gate script accepted each proof file only if `lake env lean`
+        returned 0 against formal-conjectures commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a, the file contained no sorry,
+        admit, native_decide, axiom or meta-programming, `#print axioms` was a subset of
+        propext, Classical.choice and Quot.sound, and
+        `example : type_of% <formal-conjectures statement> := <our proof>` elaborated.
+        An orchestrating Claude Code session re-ran the gate independently.
+      cost:
+        wall_time: "under one day of agent sessions (2026-12-22)"
+        spend_usd: "subscription-based (Claude Max); not tracked per project"
+        hardware: "local machine (WSL2 on Windows, CPU only)"
+      prompting_notes: >-
+        An agent was given the formal-conjectures statement and the ulam.ai note and asked for a proof that passes the gate, including a proof of the Erdős-Rado partition relation, which Mathlib does not provide.
+  spend_usd: "subscription-based (Claude Max); not tracked per project"
+  notes: >-
+    Human role: Jingze Liu chose to submit, audited the Challenge statement against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code. The informal argument is not ours; it is the ulam.ai note's.
+
+fidelity:
+  divergences: >-
+    None known relative to formal-conjectures erdos_603 at f7c94ead8e854bbbda427bf4d1238d3a6074a66a; the statement is copied
+    verbatim and scripts/check_upstream.py checks it with type_of%. Like upstream, C ranges
+    over Cardinal.{0} and V over Type.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jingze Liu (statement audit before submission)"
+  notes: >-
+    Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
+    mathematical argument was not reviewed by an independent human expert.
+
+alignment:
+  namespace: "Erdos603"
+  statements:
+    - source: "ulam.ai note, Theorem 1 (formal-conjectures erdos_603)"
+      lean: "Erdos603.erdos_603"
+      module: "Solution"
+      status: "proved"
+      note: "No cardinal bound exists."
+
+acknowledgements: >-
+  Mathlib; formal-conjectures (statement, Apache-2.0); the ulam.ai note for the argument.
