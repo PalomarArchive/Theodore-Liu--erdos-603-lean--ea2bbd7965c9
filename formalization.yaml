@@ -77,13 +77,32 @@ related_formalizations:
     note: >-
       A separate Lean proof of the cardinal Erdős-Rado theorem (2^κ)^+ -> (κ^+)^2_κ, which
       implies the partition relation used here. Not used; no code is shared.
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (first public commit 2026-08-17) of Erdos603.erdos_603, with a
+      Comparator challenge (src/latest/ErdosProblems/Erdos603.lean). Found after our proof was
+      developed; no code is shared.
+  - id: "https://github.com/CreizyLabs/bounty_solves"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-11-19) of the same result in its own Mathlib-only wording
+      (bountysolves/JSP_000490_Erdos603_ForbiddenIntersectionTwo.lean), not the
+      formal-conjectures declaration. Found after our proof was developed; no code is shared.
+  - id: "https://github.com/Frostbyrne/erdos-lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (2026-12-07) of Erdos603.erdos_603, checked against formal-conjectures
+      with type_of% (ErdosLean/Erdos603.lean, ErdosLean/Check603.lean). Found after our proof
+      was developed; no code is shared.
 
 status:
   scope: >-
     Proves exactly the formal-conjectures statement erdos_603 (for every C : Cardinal.{0} a
     family of countably infinite sets on some V : Type, pairwise intersections not of size 2,
     covering V, such that every colouring V -> C.out has a monochromatic member). The
-    countable-sequence reading of the problem is not formalized.
+    countable-sequence reading of the problem is not formalized. This is not the first Lean
+    proof of this result; see related_formalizations.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

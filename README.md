@@ -20,6 +20,27 @@ Lean proof of the full cardinal Erdős-Rado theorem exists in
 [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/blob/fc2c313e9355eb4aeb876129e1c1f827664c6bab/InfinitaryCombinatorics/Partitions/ErdosRado.lean)
 (`Arrow.erdosRado`); this repository does not use it.
 
+What this repository adds is narrow: a proof of `erdos_603` exactly as stated in
+formal-conjectures at the pinned commit `f7c94ead`, packaged for Palomar. Neither the result nor
+its Lean proof is new.
+
+## Earlier Lean work
+
+Our proof was developed independently; we found afterwards that others had already formalized
+this result in Lean. No code is shared.
+
+- [plby/lean-proofs](https://github.com/plby/lean-proofs) (2026-08-17): `Erdos603.erdos_603`,
+  with a Comparator challenge (`src/latest/ErdosProblems/Erdos603.lean`).
+- [CreizyLabs/bounty_solves](https://github.com/CreizyLabs/bounty_solves) (2026-11-19): the same
+  result in its own Mathlib-only wording
+  (`bountysolves/JSP_000490_Erdos603_ForbiddenIntersectionTwo.lean`), not the formal-conjectures
+  declaration.
+- [Frostbyrne/erdos-lean](https://github.com/Frostbyrne/erdos-lean) (2026-12-07):
+  `Erdos603.erdos_603`, checked against formal-conjectures with `type_of%`
+  (`ErdosLean/Erdos603.lean`, `ErdosLean/Check603.lean`).
+
+Dates are the first public commit of the relevant proof.
+
 | formal-conjectures declaration | proof here |
 |---|---|
 | `Erdos603.erdos_603` | `Erdos603Proof.erdos_603'` (`Erdos603Lean/Basic.lean`) |
